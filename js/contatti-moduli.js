@@ -96,10 +96,86 @@
         return true;
     }
 
+    // L'invio avviene in un riquadro nascosto (iframe): la pagina non cambia.
+    // Se il servizio accetta il messaggio, ci riporta alla nostra pagina
+    // "inviato.html" (stesso sito, quindi leggibile): e' il segnale di successo.
+    const riquadro = document.getElementById("invio-nascosto");
+    const zonaErrore = document.getElementById("errore-invio");
+    const ATTESA_MASSIMA_MS = 60 * 1000;
+
+    let moduloInInvio = null;
+    let timerAttesa = null;
+    let primoCaricamentoIgnorato = false;
+
+    function ripristinaPulsante(modulo) {
+        const pulsante = modulo.querySelector('button[type="submit"]');
+        pulsante.disabled = false;
+        pulsante.textContent = pulsante.dataset.testo;
+    }
+
+    function inviatoConSuccesso(modulo) {
+        const tipo = modulo.id === "modulo-foto" ? "foto" : "segnalazione";
+        const conferma = document.getElementById("conferma-" + tipo);
+
+        zonaErrore.hidden = true;
+        modulo.reset();
+        modulo.hidden = true;
+        conferma.hidden = false;
+        conferma.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function inviatoSenzaConferma(modulo, motivo) {
+        ripristinaPulsante(modulo);
+
+        zonaErrore.textContent =
+            motivo +
+            " Il messaggio potrebbe non essere arrivato: riprova tra qualche minuto " +
+            "oppure scrivi direttamente a bianchi.tullio@gmail.com o raffaele.marturano@gmail.com.";
+        zonaErrore.hidden = false;
+        zonaErrore.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    if (riquadro) {
+        riquadro.addEventListener("load", function () {
+            // Il primo caricamento e' il riquadro vuoto iniziale
+            if (!moduloInInvio) {
+                return;
+            }
+
+            if (!primoCaricamentoIgnorato) {
+                primoCaricamentoIgnorato = true;
+            }
+
+            const modulo = moduloInInvio;
+            let tornatiAlSito = false;
+
+            try {
+                tornatiAlSito =
+                    riquadro.contentWindow.location.pathname.endsWith("/inviato.html");
+            } catch (errore) {
+                // Pagina di un altro sito (es. richiesta di attivazione): non leggibile
+                tornatiAlSito = false;
+            }
+
+            clearTimeout(timerAttesa);
+            moduloInInvio = null;
+
+            if (tornatiAlSito) {
+                inviatoConSuccesso(modulo);
+            } else {
+                inviatoSenzaConferma(modulo, "Il servizio non ha confermato l'invio.");
+            }
+        });
+    }
+
     document.querySelectorAll("form.modulo-contatto").forEach(function (modulo) {
+        const pulsante = modulo.querySelector('button[type="submit"]');
+        pulsante.dataset.testo = pulsante.textContent;
+
         modulo.addEventListener("submit", function (evento) {
             const zona = modulo.querySelector(".errore-modulo");
             zona.hidden = true;
+            zonaErrore.hidden = true;
 
             // Campo trappola compilato: e' un programma automatico
             const trappola = modulo.querySelector('[name="_honey"]');
@@ -114,9 +190,29 @@
                 return;
             }
 
-            const pulsante = modulo.querySelector('button[type="submit"]');
+            if (moduloInInvio) {
+                evento.preventDefault();
+                return;
+            }
+
+            // Indirizzo di ritorno sempre uguale a quello da cui si sta inviando
+            // (con o senza "www"), cosi' il riquadro resta leggibile.
+            const ritorno = modulo.querySelector('[name="_next"]');
+
+            if (ritorno) {
+                ritorno.value = new URL("inviato.html", window.location.href).href;
+            }
+
+            moduloInInvio = modulo;
             pulsante.disabled = true;
             pulsante.textContent = "Invio in corso...";
+
+            timerAttesa = setTimeout(function () {
+                if (moduloInInvio === modulo) {
+                    moduloInInvio = null;
+                    inviatoSenzaConferma(modulo, "L'invio sta impiegando troppo tempo.");
+                }
+            }, ATTESA_MASSIMA_MS);
         });
     });
 

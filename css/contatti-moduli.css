@@ -158,3 +158,17 @@
     max-width: 100%;
     box-sizing: border-box;
 }
+
+.messaggio-errore-invio {
+    margin: 16px 0 0;
+    padding: 14px 16px;
+    border: 1px solid #e3b4b4;
+    border-radius: 10px;
+    background: #fbeeee;
+    color: #8a1f1f;
+    line-height: 1.5;
+}
+
+.messaggio-errore-invio[hidden] {
+    display: none;
+}
