@@ -124,26 +124,45 @@
         conferma.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    function inviatoSenzaConferma(modulo, motivo) {
+    function mostraAvviso(modulo, testo) {
         ripristinaPulsante(modulo);
 
-        zonaErrore.textContent =
-            motivo +
-            " Il messaggio potrebbe non essere arrivato: riprova tra qualche minuto " +
-            "oppure scrivi direttamente a bianchi.tullio@gmail.com o raffaele.marturano@gmail.com.";
+        zonaErrore.textContent = testo;
         zonaErrore.hidden = false;
         zonaErrore.scrollIntoView({ behavior: "smooth", block: "center" });
     }
+
+    const RICORDA_INDIRIZZI =
+        " In caso di dubbio scrivi direttamente a bianchi.tullio@gmail.com " +
+        "o raffaele.marturano@gmail.com.";
+
+    // Dopo la prima risposta del servizio si aspetta ancora un po':
+    // il servizio puo' riportarci al nostro sito qualche secondo dopo.
+    const ATTESA_REDIRECT_MS = 12 * 1000;
+
+    function chiudiInvio(modulo, esito) {
+        clearTimeout(timerAttesa);
+        clearTimeout(timerRedirect);
+        moduloInInvio = null;
+
+        if (esito === "ok") {
+            inviatoConSuccesso(modulo);
+        } else if (esito === "offline") {
+            mostraAvviso(modulo, "Sembra che il dispositivo non sia collegato a Internet. Riprova quando la connessione torna." + RICORDA_INDIRIZZI);
+        } else if (esito === "lungo") {
+            mostraAvviso(modulo, "L'invio sta impiegando troppo tempo e non è stato confermato." + RICORDA_INDIRIZZI);
+        } else {
+            mostraAvviso(modulo, "Il servizio ha risposto, ma non riesco a verificare che il messaggio sia stato registrato." + RICORDA_INDIRIZZI);
+        }
+    }
+
+    let timerRedirect = null;
 
     if (riquadro) {
         riquadro.addEventListener("load", function () {
             // Il primo caricamento e' il riquadro vuoto iniziale
             if (!moduloInInvio) {
                 return;
-            }
-
-            if (!primoCaricamentoIgnorato) {
-                primoCaricamentoIgnorato = true;
             }
 
             const modulo = moduloInInvio;
@@ -153,18 +172,23 @@
                 tornatiAlSito =
                     riquadro.contentWindow.location.pathname.endsWith("/inviato.html");
             } catch (errore) {
-                // Pagina di un altro sito (es. richiesta di attivazione): non leggibile
+                // Pagina di un altro sito (risposta del servizio): non leggibile
                 tornatiAlSito = false;
             }
 
-            clearTimeout(timerAttesa);
-            moduloInInvio = null;
-
             if (tornatiAlSito) {
-                inviatoConSuccesso(modulo);
-            } else {
-                inviatoSenzaConferma(modulo, "Il servizio non ha confermato l'invio.");
+                chiudiInvio(modulo, "ok");
+                return;
             }
+
+            // Risposta del servizio: si attende l'eventuale ritorno al nostro sito
+            clearTimeout(timerRedirect);
+
+            timerRedirect = setTimeout(function () {
+                if (moduloInInvio === modulo) {
+                    chiudiInvio(modulo, navigator.onLine ? "incerto" : "offline");
+                }
+            }, ATTESA_REDIRECT_MS);
         });
     }
 
@@ -209,8 +233,7 @@
 
             timerAttesa = setTimeout(function () {
                 if (moduloInInvio === modulo) {
-                    moduloInInvio = null;
-                    inviatoSenzaConferma(modulo, "L'invio sta impiegando troppo tempo.");
+                    chiudiInvio(modulo, "lungo");
                 }
             }, ATTESA_MASSIMA_MS);
         });
