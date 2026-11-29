@@ -1314,6 +1314,15 @@ if (loginForm) {
                     dati.ruolo
                 );
 
+                sessionStorage.setItem(
+                    "ultima_attivita",
+                    String(Date.now())
+                );
+
+                if (typeof avviaGestioneSessione === "function") {
+                    avviaGestioneSessione();
+                }
+
                 const login =
                     document.querySelector(
                         ".admin-login"
@@ -1347,13 +1356,8 @@ if (loginForm) {
                     operatoreArea.style.display =
                         "block";
 
-                    const campo =
-                        document.getElementById(
-                            "operatore-cognome-nome"
-                        );
-
-                    if (campo) {
-                        campo.focus();
+                    if (typeof avviaAreaOperatore === "function") {
+                        avviaAreaOperatore();
                     }
                 }
 
@@ -2638,6 +2642,22 @@ async function modificaDefunto(id) {
 
 
 // =====================================================
+// DOPO IL SALVATAGGIO
+// Aggiorna l'elenco giusto in base al ruolo.
+// =====================================================
+
+async function dopoSalvataggio() {
+    if (sessionStorage.getItem("ruolo") === "operatore") {
+        if (typeof aggiornaElenchiOperatore === "function") {
+            await aggiornaElenchiOperatore();
+        }
+    }
+    else {
+        await caricaArchivio();
+    }
+}
+
+// =====================================================
 // SALVATAGGIO ADMIN
 // =====================================================
 
@@ -2868,12 +2888,9 @@ if (formDefunto) {
                     "Salvataggio completato.";
 
 
-                await caricaArchivio();
-
-
+                await dopoSalvataggio();
                 setTimeout(
                     function () {
-
                         document.getElementById(
                             "modifica-defunto"
                         ).style.display =
@@ -3122,10 +3139,13 @@ if (formDefuntoOperatore) {
 
                 aggiornaEtaOperatore();
 
-
                 document.getElementById(
                     "operatore-cognome-nome"
                 ).focus();
+
+                if (typeof aggiornaElenchiOperatore === "function") {
+                    aggiornaElenchiOperatore();
+                }
 
             }
 

@@ -1,0 +1,16 @@
+{
+  "name": "Area amministrativa - Cimitero di Tarsia",
+  "short_name": "Cimitero Tarsia",
+  "description": "Gestione dell'archivio del cimitero di Tarsia",
+  "lang": "it",
+  "start_url": "admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f9fa",
+  "theme_color": "#31475A",
+  "icons": [
+    { "src": "immagini/app/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "immagini/app/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "immagini/app/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

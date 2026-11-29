@@ -12,9 +12,31 @@
 
     <title>Area amministrativa - Cimitero di Tarsia</title>
 
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="theme-color" content="#31475A">
+
+    <link
+        rel="manifest"
+        href="admin.webmanifest"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        href="immagini/app/icona-180.png"
+    >
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Cimitero Tarsia">
+
     <link
         rel="stylesheet"
         href="css/stile.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/operatore.css"
     >
 
 </head>
@@ -226,422 +248,6 @@
 
 
 
-        <!-- ================================================= -->
-        <!-- MODULO MODIFICA ADMIN -->
-        <!-- ================================================= -->
-
-        <div
-            id="modifica-defunto"
-            class="modifica-defunto"
-        >
-
-            <div class="contenuto-modifica">
-
-
-                <button
-                    type="button"
-                    id="chiudi-modifica"
-                    class="chiudi-modifica"
-                >
-                    ×
-                </button>
-
-
-                <h2 id="titolo-modifica">
-                    Inserisci nuovo defunto
-                </h2>
-
-
-
-                <form id="form-defunto">
-
-
-                    <input
-                        type="hidden"
-                        id="defunto-id"
-                    >
-
-
-
-                    <!-- COGNOME E NOME -->
-
-                    <label for="cognome-nome">
-                        Cognome e Nome
-                    </label>
-
-                    <input
-                        type="text"
-                        id="cognome-nome"
-                        required
-                    >
-
-
-
-                    <!-- SESSO -->
-
-                    <label for="sesso">
-                        Sesso
-                    </label>
-
-                    <input
-                        type="text"
-                        id="sesso"
-                    >
-
-
-
-                    <!-- DECESSO -->
-
-                    <label for="giorno-mese-decesso">
-                        Giorno e mese di decesso
-                    </label>
-
-                    <input
-                        type="text"
-                        id="giorno-mese-decesso"
-                        placeholder="es. 09/08"
-                    >
-
-
-                    <label for="anno-decesso">
-                        Anno di decesso
-                    </label>
-
-                    <input
-                        type="number"
-                        id="anno-decesso"
-                    >
-
-
-
-                    <!-- NASCITA -->
-
-                    <label for="giorno-mese-nascita">
-                        Giorno e mese di nascita
-                    </label>
-
-                    <input
-                        type="text"
-                        id="giorno-mese-nascita"
-                        placeholder="es. 15/03"
-                    >
-
-
-                    <label for="anno-nascita">
-                        Anno di nascita
-                    </label>
-
-                    <input
-                        type="number"
-                        id="anno-nascita"
-                    >
-
-
-
-                    <!-- ETA -->
-
-                    <label for="eta">
-                        Età
-                    </label>
-
-                    <input
-                        type="number"
-                        id="eta"
-                        readonly
-                    >
-
-
-
-                    <!-- ================================================= -->
-                    <!-- POSIZIONE -->
-                    <!-- ================================================= -->
-
-                    <label for="posizione-loculo">
-                        Posizione loculo
-                    </label>
-
-                    <input
-                        type="text"
-                        id="posizione-loculo"
-                        placeholder="es. 42, 42 Bis, 9A, 0B"
-                    >
-
-
-                    <label for="zona">
-                        Zona
-                    </label>
-
-                    <select id="zona">
-
-                        <option value="">
-                            Seleziona zona
-                        </option>
-
-                        <option value="Centrale">
-                            Centrale
-                        </option>
-
-                        <option value="Lato A">
-                            Lato A
-                        </option>
-
-                        <option value="Lato B">
-                            Lato B
-                        </option>
-
-                    </select>
-
-
-                    <label for="via">
-                        Via
-                    </label>
-
-                    <select id="via">
-
-                        <option value="">
-                            Seleziona via
-                        </option>
-
-                        <option value="via Ancona">
-                            via Ancona
-                        </option>
-
-                        <option value="via Arezzo">
-                            via Arezzo
-                        </option>
-
-                        <option value="via Bari">
-                            via Bari
-                        </option>
-
-                        <option value="via Belluno">
-                            via Belluno
-                        </option>
-
-                        <option value="via Bergamo">
-                            via Bergamo
-                        </option>
-
-                        <option value="via Bologna">
-                            via Bologna
-                        </option>
-
-                        <option value="via Brescia">
-                            via Brescia
-                        </option>
-
-                        <option value="via Cagliari">
-                            via Cagliari
-                        </option>
-
-                        <option value="via Catania">
-                            via Catania
-                        </option>
-
-                        <option value="via Como">
-                            via Como
-                        </option>
-
-                        <option value="via Cosenza">
-                            via Cosenza
-                        </option>
-
-                        <option value="via Enna">
-                            via Enna
-                        </option>
-
-                        <option value="via Ferrara">
-                            via Ferrara
-                        </option>
-
-                        <option value="via Firenze">
-                            via Firenze
-                        </option>
-
-                        <option value="via Foggia">
-                            via Foggia
-                        </option>
-
-                        <option value="via Genova">
-                            via Genova
-                        </option>
-
-                        <option value="via Milano">
-                            via Milano
-                        </option>
-
-                        <option value="via Messina">
-                            via Messina
-                        </option>
-
-                        <option value="via Napoli">
-                            via Napoli
-                        </option>
-
-                        <option value="via Padova">
-                            via Padova
-                        </option>
-
-                        <option value="via Palermo">
-                            via Palermo
-                        </option>
-
-                        <option value="via Pisa">
-                            via Pisa
-                        </option>
-
-                        <option value="via Ragusa">
-                            via Ragusa
-                        </option>
-
-                        <option value="via Reggio C.">
-                            via Reggio C.
-                        </option>
-
-                        <option value="via Roma">
-                            via Roma
-                        </option>
-
-                        <option value="via Salerno">
-                            via Salerno
-                        </option>
-
-                        <option value="via Sassari">
-                            via Sassari
-                        </option>
-
-                        <option value="via Trento">
-                            via Trento
-                        </option>
-
-                        <option value="via Varese">
-                            via Varese
-                        </option>
-
-                        <option value="via Venezia">
-                            via Venezia
-                        </option>
-
-                        <option value="via Verona">
-                            via Verona
-                        </option>
-
-                    </select>
-
-
-
-                    <!-- ================================================= -->
-                    <!-- FOTO -->
-                    <!-- ================================================= -->
-
-                    <div class="blocco-foto-admin">
-
-                        <label for="foto">
-                            Fotografia
-                        </label>
-
-                        <input
-                            type="file"
-                            id="foto"
-                            accept="image/jpeg,image/png,image/webp"
-                        >
-
-                        <small>
-                            Formati consentiti: JPG, PNG, WEBP.
-                            Dimensione massima 10 MB.
-                        </small>
-
-                        <div
-                            id="nome-foto-attuale"
-                            class="nome-foto-attuale"
-                            style="display: none;"
-                        ></div>
-
-                        <button
-                            type="button"
-                            id="rimuovi-foto"
-                            class="bottone-rimuovi-foto"
-                            style="display: none;"
-                        >
-                            Rimuovi foto
-                        </button>
-
-                        <div
-                            id="anteprima-foto"
-                            class="anteprima-foto"
-                        >
-
-                            <img
-                                id="anteprima-foto-img"
-                                src=""
-                                alt="Anteprima fotografia"
-                            >
-
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- OSSERVAZIONI -->
-
-                    <label for="osservazioni">
-                        Osservazioni
-                    </label>
-
-                    <textarea
-                        id="osservazioni"
-                        rows="4"
-                    ></textarea>
-
-
-
-                    <!-- NOTE -->
-
-                    <label for="note">
-                        Note
-                    </label>
-
-                    <textarea
-                        id="note"
-                        rows="4"
-                    ></textarea>
-
-
-
-                    <!-- PUBBLICAZIONE -->
-
-                    <label class="checkbox-admin">
-
-                        <input
-                            type="checkbox"
-                            id="pubblicato"
-                        >
-
-                        Da pubblicare
-
-                    </label>
-
-
-
-                    <button type="submit">
-                        Salva
-                    </button>
-
-
-                </form>
-
-
-                <p
-                    id="form-messaggio"
-                    class="messaggio"
-                ></p>
-
-
-            </div>
-
-        </div>
-
     </section>
 
 
@@ -664,7 +270,7 @@
                 </h2>
 
                 <p>
-                    Inserimento di nuovi nominativi nell'archivio.
+                    Ricerca, modifica e inserimento dei nominativi nell'archivio.
                 </p>
 
             </div>
@@ -688,7 +294,99 @@
 
 
 
+        <!-- NAVIGAZIONE OPERATORE -->
+
+        <div
+            class="operatore-schede"
+            role="tablist"
+        >
+
+            <button
+                type="button"
+                class="operatore-scheda attiva"
+                data-pannello="pannello-ultimi"
+            >
+                Ultimi 5 inserimenti
+            </button>
+
+            <button
+                type="button"
+                class="operatore-scheda"
+                data-pannello="pannello-cerca"
+            >
+                Cerca nominativo
+            </button>
+
+            <button
+                type="button"
+                class="operatore-scheda"
+                data-pannello="pannello-nuovo"
+            >
+                + Inserisci nuovo defunto
+            </button>
+
+        </div>
+
+
+        <!-- ULTIMI INSERIMENTI -->
+
+        <div
+            id="pannello-ultimi"
+            class="operatore-pannello"
+        >
+
+            <p class="operatore-aiuto">
+                Gli ultimi 5 nominativi inseriti, dal più recente.
+                Premi <strong>Apri scheda</strong> per modificarli.
+            </p>
+
+            <div
+                id="elenco-ultimi"
+                class="operatore-elenco"
+            ></div>
+
+        </div>
+
+
+        <!-- RICERCA -->
+
+        <div
+            id="pannello-cerca"
+            class="operatore-pannello"
+            hidden
+        >
+
+            <label for="operatore-cerca-testo">
+                Cerca per nome, ID, anno di morte o posizione
+            </label>
+
+            <input
+                type="search"
+                id="operatore-cerca-testo"
+                placeholder="Nome, ID, anno di morte o posizione (es. Rossi, 1987, 23 BIS)"
+                autocomplete="off"
+            >
+
+            <p class="operatore-aiuto">
+                Puoi scrivere più parole insieme, ad esempio
+                <em>Rossi 1987</em> oppure <em>Lato A 23</em>.
+            </p>
+
+            <div
+                id="elenco-ricerca"
+                class="operatore-elenco"
+            ></div>
+
+        </div>
+
+
         <!-- MODULO OPERATORE -->
+
+        <div
+            id="pannello-nuovo"
+            class="operatore-pannello"
+            hidden
+        >
 
         <div
             id="form-inserimento-operatore"
@@ -1041,28 +739,6 @@
 
         </div>
 
-
-
-        <!-- RICHIESTA MODIFICA -->
-
-        <div class="richiesta-modifica-operatore">
-
-            <h3>
-                Richiedi una modifica
-            </h3>
-
-            <p>
-                Se è necessario modificare un dato già presente
-                nell'archivio, invia una richiesta all'amministratore.
-            </p>
-
-            <button
-                type="button"
-                id="richiedi-modifica"
-            >
-                Richiedi modifica all'amministratore
-            </button>
-
         </div>
 
 
@@ -1070,6 +746,424 @@
 
 
 </main>
+
+
+    <!-- ================================================= -->
+    <!-- MODULO MODIFICA ADMIN -->
+    <!-- ================================================= -->
+
+    <div
+        id="modifica-defunto"
+        class="modifica-defunto"
+    >
+
+        <div class="contenuto-modifica">
+
+
+            <button
+                type="button"
+                id="chiudi-modifica"
+                class="chiudi-modifica"
+            >
+                ×
+            </button>
+
+
+            <h2 id="titolo-modifica">
+                Inserisci nuovo defunto
+            </h2>
+
+
+
+            <form id="form-defunto">
+
+
+                <input
+                    type="hidden"
+                    id="defunto-id"
+                >
+
+
+
+                <!-- COGNOME E NOME -->
+
+                <label for="cognome-nome">
+                    Cognome e Nome
+                </label>
+
+                <input
+                    type="text"
+                    id="cognome-nome"
+                    required
+                >
+
+
+
+                <!-- SESSO -->
+
+                <label for="sesso">
+                    Sesso
+                </label>
+
+                <input
+                    type="text"
+                    id="sesso"
+                >
+
+
+
+                <!-- DECESSO -->
+
+                <label for="giorno-mese-decesso">
+                    Giorno e mese di decesso
+                </label>
+
+                <input
+                    type="text"
+                    id="giorno-mese-decesso"
+                    placeholder="es. 09/08"
+                >
+
+
+                <label for="anno-decesso">
+                    Anno di decesso
+                </label>
+
+                <input
+                    type="number"
+                    id="anno-decesso"
+                >
+
+
+
+                <!-- NASCITA -->
+
+                <label for="giorno-mese-nascita">
+                    Giorno e mese di nascita
+                </label>
+
+                <input
+                    type="text"
+                    id="giorno-mese-nascita"
+                    placeholder="es. 15/03"
+                >
+
+
+                <label for="anno-nascita">
+                    Anno di nascita
+                </label>
+
+                <input
+                    type="number"
+                    id="anno-nascita"
+                >
+
+
+
+                <!-- ETA -->
+
+                <label for="eta">
+                    Età
+                </label>
+
+                <input
+                    type="number"
+                    id="eta"
+                    readonly
+                >
+
+
+
+                <!-- ================================================= -->
+                <!-- POSIZIONE -->
+                <!-- ================================================= -->
+
+                <label for="posizione-loculo">
+                    Posizione loculo
+                </label>
+
+                <input
+                    type="text"
+                    id="posizione-loculo"
+                    placeholder="es. 42, 42 Bis, 9A, 0B"
+                >
+
+
+                <label for="zona">
+                    Zona
+                </label>
+
+                <select id="zona">
+
+                    <option value="">
+                        Seleziona zona
+                    </option>
+
+                    <option value="Centrale">
+                        Centrale
+                    </option>
+
+                    <option value="Lato A">
+                        Lato A
+                    </option>
+
+                    <option value="Lato B">
+                        Lato B
+                    </option>
+
+                </select>
+
+
+                <label for="via">
+                    Via
+                </label>
+
+                <select id="via">
+
+                    <option value="">
+                        Seleziona via
+                    </option>
+
+                    <option value="via Ancona">
+                        via Ancona
+                    </option>
+
+                    <option value="via Arezzo">
+                        via Arezzo
+                    </option>
+
+                    <option value="via Bari">
+                        via Bari
+                    </option>
+
+                    <option value="via Belluno">
+                        via Belluno
+                    </option>
+
+                    <option value="via Bergamo">
+                        via Bergamo
+                    </option>
+
+                    <option value="via Bologna">
+                        via Bologna
+                    </option>
+
+                    <option value="via Brescia">
+                        via Brescia
+                    </option>
+
+                    <option value="via Cagliari">
+                        via Cagliari
+                    </option>
+
+                    <option value="via Catania">
+                        via Catania
+                    </option>
+
+                    <option value="via Como">
+                        via Como
+                    </option>
+
+                    <option value="via Cosenza">
+                        via Cosenza
+                    </option>
+
+                    <option value="via Enna">
+                        via Enna
+                    </option>
+
+                    <option value="via Ferrara">
+                        via Ferrara
+                    </option>
+
+                    <option value="via Firenze">
+                        via Firenze
+                    </option>
+
+                    <option value="via Foggia">
+                        via Foggia
+                    </option>
+
+                    <option value="via Genova">
+                        via Genova
+                    </option>
+
+                    <option value="via Milano">
+                        via Milano
+                    </option>
+
+                    <option value="via Messina">
+                        via Messina
+                    </option>
+
+                    <option value="via Napoli">
+                        via Napoli
+                    </option>
+
+                    <option value="via Padova">
+                        via Padova
+                    </option>
+
+                    <option value="via Palermo">
+                        via Palermo
+                    </option>
+
+                    <option value="via Pisa">
+                        via Pisa
+                    </option>
+
+                    <option value="via Ragusa">
+                        via Ragusa
+                    </option>
+
+                    <option value="via Reggio C.">
+                        via Reggio C.
+                    </option>
+
+                    <option value="via Roma">
+                        via Roma
+                    </option>
+
+                    <option value="via Salerno">
+                        via Salerno
+                    </option>
+
+                    <option value="via Sassari">
+                        via Sassari
+                    </option>
+
+                    <option value="via Trento">
+                        via Trento
+                    </option>
+
+                    <option value="via Varese">
+                        via Varese
+                    </option>
+
+                    <option value="via Venezia">
+                        via Venezia
+                    </option>
+
+                    <option value="via Verona">
+                        via Verona
+                    </option>
+
+                </select>
+
+
+
+                <!-- ================================================= -->
+                <!-- FOTO -->
+                <!-- ================================================= -->
+
+                <div class="blocco-foto-admin">
+
+                    <label for="foto">
+                        Fotografia
+                    </label>
+
+                    <input
+                        type="file"
+                        id="foto"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+                    <small>
+                        Formati consentiti: JPG, PNG, WEBP.
+                        Dimensione massima 10 MB.
+                    </small>
+
+                    <div
+                        id="nome-foto-attuale"
+                        class="nome-foto-attuale"
+                        style="display: none;"
+                    ></div>
+
+                    <button
+                        type="button"
+                        id="rimuovi-foto"
+                        class="bottone-rimuovi-foto"
+                        style="display: none;"
+                    >
+                        Rimuovi foto
+                    </button>
+
+                    <div
+                        id="anteprima-foto"
+                        class="anteprima-foto"
+                    >
+
+                        <img
+                            id="anteprima-foto-img"
+                            src=""
+                            alt="Anteprima fotografia"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- OSSERVAZIONI -->
+
+                <label for="osservazioni">
+                    Osservazioni
+                </label>
+
+                <textarea
+                    id="osservazioni"
+                    rows="4"
+                ></textarea>
+
+
+
+                <!-- NOTE -->
+
+                <label for="note">
+                    Note
+                </label>
+
+                <textarea
+                    id="note"
+                    rows="4"
+                ></textarea>
+
+
+
+                <!-- PUBBLICAZIONE -->
+
+                <label class="checkbox-admin">
+
+                    <input
+                        type="checkbox"
+                        id="pubblicato"
+                    >
+
+                    Da pubblicare
+
+                </label>
+
+
+
+                <button type="submit">
+                    Salva
+                </button>
+
+
+            </form>
+
+
+            <p
+                id="form-messaggio"
+                class="messaggio"
+            ></p>
+
+
+        </div>
+
+    </div>
+
 
 
 
@@ -1167,6 +1261,7 @@
 
 <script src="js/vie-cimitero.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/operatore.js"></script>
 
 </body>
 

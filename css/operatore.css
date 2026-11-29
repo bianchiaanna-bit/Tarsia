@@ -1,0 +1,215 @@
+/* =========================================================
+   AREA OPERATORE: schede, ultimi inserimenti, ricerca
+   ========================================================= */
+
+.operatore-schede {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 20px;
+}
+
+.operatore-scheda {
+    margin: 0;
+    padding: 12px 20px;
+    border: 2px solid #31475A;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #31475A;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.operatore-scheda:hover {
+    background: #eef2f5;
+}
+
+.operatore-scheda.attiva {
+    background: #31475A;
+    color: #ffffff;
+}
+
+.operatore-pannello[hidden] {
+    display: none;
+}
+
+.operatore-pannello {
+    padding: 22px 25px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #d5dde2;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+}
+
+/* Il modulo di inserimento ha gia' il suo riquadro */
+#pannello-nuovo {
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.operatore-pannello > label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #31475A;
+}
+
+.operatore-pannello input[type="search"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #b9c5cd;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 17px;
+    box-sizing: border-box;
+}
+
+.operatore-aiuto {
+    margin: 10px 0 16px;
+    font-size: 14px;
+    color: #5b6b77;
+}
+
+.operatore-elenco {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.operatore-elenco > .operatore-vuoto,
+.operatore-elenco > .operatore-errore,
+.operatore-elenco > .operatore-aiuto {
+    grid-column: 1 / -1;
+}
+
+.operatore-vuoto {
+    margin: 10px 0;
+    color: #5b6b77;
+}
+
+.operatore-errore {
+    margin: 10px 0;
+    color: #a12b2b;
+    font-weight: 700;
+}
+
+.operatore-scheda-defunto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #d5dde2;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.operatore-scheda-testa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.operatore-id {
+    font-size: 13px;
+    font-weight: 700;
+    color: #5b6b77;
+}
+
+.operatore-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.operatore-badge.pubblicato {
+    background: #dff2e3;
+    color: #1f6b34;
+}
+
+.operatore-badge.nascosto {
+    background: #f6e3cf;
+    color: #8a4b0f;
+}
+
+.operatore-nome {
+    margin: 6px 0 2px;
+    font-size: 18px;
+    color: #1f2f3c;
+}
+
+.operatore-dettaglio {
+    margin: 0;
+    font-size: 14px;
+    color: #44525d;
+}
+
+.operatore-foto-stato {
+    font-size: 13px;
+    color: #6b7a85;
+}
+
+.operatore-apri {
+    margin: 12px 0 0;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #31475A;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.operatore-apri:hover {
+    background: #42586B;
+}
+
+@media (max-width: 600px) {
+    .operatore-scheda {
+        flex: 1 1 100%;
+    }
+
+    .operatore-pannello {
+        padding: 16px;
+    }
+}
+
+.operatore-paginazione {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.operatore-pagina {
+    margin: 0;
+    padding: 10px 16px;
+    border: 2px solid #31475A;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #31475A;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.operatore-pagina:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.operatore-pagina-numero {
+    font-weight: 700;
+    color: #31475A;
+}
