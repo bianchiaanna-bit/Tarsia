@@ -17,6 +17,7 @@
 
 
 <link rel="stylesheet" href="css/stile.css">
+<link rel="stylesheet" href="css/contatti-moduli.css">
 
 
 </head>
@@ -90,9 +91,7 @@ Inserimento fotografie
 
 <p>
 
-Se desideri proporre l'inserimento della fotografia
-di un familiare presente nell'archivio, puoi inviare
-una richiesta tramite email.
+Se desideri proporre l'inserimento della fotografia di un familiare presente nell'archivio, compila il modulo e allega la fotografia.
 
 </p>
 
@@ -105,12 +104,49 @@ verrà ottimizzata e inserita nell'archivio online.
 </p>
 
 
-<a class="scheda-button"
-href="mailto:bianchi.tullio@gmail.com">
-
-Invia richiesta fotografia
-
-</a>
+<form class="modulo-contatto" id="modulo-foto"
+action="https://formsubmit.co/bianchi.tullio@gmail.com"
+method="POST" enctype="multipart/form-data" novalidate>
+<input type="hidden" name="_subject" value="Cimitero di Tarsia - Richiesta inserimento fotografia">
+<input type="hidden" name="_next" value="https://cimiteroditarsia.it/contatti.html?inviato=foto">
+<input type="hidden" name="_cc" value="raffaele.marturano@gmail.com">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<div class="campo-trappola" aria-hidden="true">
+<label>Non compilare questo campo</label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off">
+</div>
+<div class="campo">
+<label for="foto-nome">Il tuo nome e cognome</label>
+<input type="text" id="foto-nome" name="nome" autocomplete="name" required>
+</div>
+<div class="campo">
+<label for="foto-email">La tua email</label>
+<input type="email" id="foto-email" name="email" autocomplete="email" required>
+</div>
+<div class="campo">
+<label for="foto-defunto">Nome del defunto (e ID, se lo conosci)</label>
+<input type="text" id="foto-defunto" name="defunto" required>
+</div>
+<div class="campo">
+<label for="foto-file">Fotografia</label>
+<input type="file" id="foto-file" name="fotografia" accept="image/*" multiple required>
+<p class="aiuto">Puoi allegare fino a 3 fotografie, massimo 8 MB in tutto.</p>
+</div>
+<div class="campo">
+<label for="foto-messaggio">Messaggio <span class="facoltativo">(facoltativo)</span></label>
+<textarea id="foto-messaggio" name="messaggio"></textarea>
+</div>
+<div class="consenso">
+<input type="checkbox" id="foto-privacy" name="privacy" value="si" required>
+<label for="foto-privacy">Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei dati inseriti per rispondere alla richiesta.</label>
+</div>
+<p class="errore-modulo" role="alert" hidden></p>
+<button type="submit" class="scheda-button">Invia richiesta fotografia</button>
+</form>
+<p class="messaggio-inviato" id="conferma-foto" role="status" hidden>
+Grazie, la richiesta è stata inviata. La fotografia sarà verificata e ti risponderemo all'indirizzo indicato.
+</p>
 
 
 </div>
@@ -140,18 +176,55 @@ Segnalazioni e privacy
 
 Per segnalare eventuali errori nei dati pubblicati,
 richiedere modifiche o comunicare esigenze
-relative alla privacy è possibile contattare
-l'amministrazione.
+relative alla privacy è possibile contattare l'amministrazione compilando il modulo. Tutti i campi sono obbligatori.
 
 </p>
 
 
-<a class="scheda-button"
-href="mailto:bianchi.tullio@gmail.com">
-
-Invia segnalazione
-
-</a>
+<form class="modulo-contatto" id="modulo-segnalazione"
+action="https://formsubmit.co/bianchi.tullio@gmail.com"
+method="POST" novalidate>
+<input type="hidden" name="_subject" value="Cimitero di Tarsia - Segnalazione">
+<input type="hidden" name="_next" value="https://cimiteroditarsia.it/contatti.html?inviato=segnalazione">
+<input type="hidden" name="_cc" value="raffaele.marturano@gmail.com">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<div class="campo-trappola" aria-hidden="true">
+<label>Non compilare questo campo</label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off">
+</div>
+<div class="campo">
+<label for="segn-nome">Il tuo nome e cognome</label>
+<input type="text" id="segn-nome" name="nome" autocomplete="name" required>
+</div>
+<div class="campo">
+<label for="segn-email">La tua email</label>
+<input type="email" id="segn-email" name="email" autocomplete="email" required>
+</div>
+<div class="campo">
+<label for="segn-argomento">Argomento</label>
+<select id="segn-argomento" name="argomento" required>
+<option value="">Scegli...</option>
+<option>Errore nei dati pubblicati</option>
+<option>Richiesta di modifica</option>
+<option>Privacy</option>
+<option>Altro</option>
+</select>
+</div>
+<div class="campo">
+<label for="segn-messaggio">Messaggio</label>
+<textarea id="segn-messaggio" name="messaggio" required></textarea>
+</div>
+<div class="consenso">
+<input type="checkbox" id="segn-privacy" name="privacy" value="si" required>
+<label for="segn-privacy">Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei dati inseriti per rispondere alla segnalazione.</label>
+</div>
+<p class="errore-modulo" role="alert" hidden></p>
+<button type="submit" class="scheda-button">Invia segnalazione</button>
+</form>
+<p class="messaggio-inviato" id="conferma-segnalazione" role="status" hidden>
+Grazie, la segnalazione è stata inviata. Ti risponderemo all'indirizzo indicato.
+</p>
 
 
 </div>
@@ -247,6 +320,7 @@ document.getElementById("footer").innerHTML = data;
 
 <script src="js/menu-mobile.js" defer></script>
   <script src="js/cookie-consent.js" defer></script>
+  <script src="js/contatti-moduli.js" defer></script>
 </body>
 
 </html>

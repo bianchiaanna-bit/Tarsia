@@ -1,0 +1,137 @@
+/* =========================================================
+   MODULI DI CONTATTO
+   - controlla i campi prima dell'invio
+   - limita le fotografie (tipo e dimensione)
+   - mostra il messaggio di conferma dopo l'invio
+   ========================================================= */
+
+(function () {
+    "use strict";
+
+    // FormSubmit accetta al massimo 10 MB complessivi: restiamo sotto.
+    const LIMITE_TOTALE_BYTE = 8 * 1024 * 1024;
+    const MAX_FOTO = 3;
+    const TIPI_FOTO = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
+
+    function mostraErrore(modulo, testo, campo) {
+        const zona = modulo.querySelector(".errore-modulo");
+
+        modulo.querySelectorAll(".campo-non-valido").forEach(function (el) {
+            el.classList.remove("campo-non-valido");
+        });
+
+        if (campo) {
+            campo.classList.add("campo-non-valido");
+            campo.focus();
+        }
+
+        zona.textContent = testo;
+        zona.hidden = false;
+        zona.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function emailValida(valore) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valore);
+    }
+
+    function controllaModulo(modulo) {
+        const nome = modulo.querySelector('[name="nome"]');
+        const email = modulo.querySelector('[name="email"]');
+        const messaggio = modulo.querySelector('[name="messaggio"]');
+        const consenso = modulo.querySelector('[name="privacy"]');
+        const oggetto = modulo.querySelector('[name="argomento"]');
+        const foto = modulo.querySelector('input[type="file"]');
+        const defunto = modulo.querySelector('[name="defunto"]');
+
+        if (!nome.value.trim()) {
+            return mostraErrore(modulo, "Scrivi il tuo nome e cognome.", nome), false;
+        }
+
+        if (!email.value.trim() || !emailValida(email.value.trim())) {
+            return mostraErrore(modulo, "Scrivi un indirizzo email valido, per poterti rispondere.", email), false;
+        }
+
+        if (defunto && !defunto.value.trim()) {
+            return mostraErrore(modulo, "Indica il nome del defunto (e, se lo conosci, l'ID).", defunto), false;
+        }
+
+        if (oggetto && !oggetto.value) {
+            return mostraErrore(modulo, "Scegli l'argomento della segnalazione.", oggetto), false;
+        }
+
+        if (messaggio && messaggio.required && !messaggio.value.trim()) {
+            return mostraErrore(modulo, "Scrivi il testo del messaggio.", messaggio), false;
+        }
+
+        if (foto) {
+            const file = Array.from(foto.files);
+
+            if (!file.length) {
+                return mostraErrore(modulo, "Allega almeno una fotografia.", foto), false;
+            }
+
+            if (file.length > MAX_FOTO) {
+                return mostraErrore(modulo, "Puoi allegare al massimo " + MAX_FOTO + " fotografie.", foto), false;
+            }
+
+            const nonFoto = file.find(function (f) {
+                return !(TIPI_FOTO.includes(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+            });
+
+            if (nonFoto) {
+                return mostraErrore(modulo, "Il file \"" + nonFoto.name + "\" non è una fotografia (sono accettati JPG, PNG, WEBP, HEIC).", foto), false;
+            }
+
+            const totale = file.reduce(function (somma, f) { return somma + f.size; }, 0);
+
+            if (totale > LIMITE_TOTALE_BYTE) {
+                return mostraErrore(modulo, "Le fotografie sono troppo pesanti (massimo 8 MB in tutto). Riduci le dimensioni o inviane meno.", foto), false;
+            }
+        }
+
+        if (!consenso.checked) {
+            return mostraErrore(modulo, "Per inviare il messaggio devi confermare di aver letto l'informativa privacy.", consenso), false;
+        }
+
+        return true;
+    }
+
+    document.querySelectorAll("form.modulo-contatto").forEach(function (modulo) {
+        modulo.addEventListener("submit", function (evento) {
+            const zona = modulo.querySelector(".errore-modulo");
+            zona.hidden = true;
+
+            // Campo trappola compilato: e' un programma automatico
+            const trappola = modulo.querySelector('[name="_honey"]');
+
+            if (trappola && trappola.value) {
+                evento.preventDefault();
+                return;
+            }
+
+            if (!controllaModulo(modulo)) {
+                evento.preventDefault();
+                return;
+            }
+
+            const pulsante = modulo.querySelector('button[type="submit"]');
+            pulsante.disabled = true;
+            pulsante.textContent = "Invio in corso...";
+        });
+    });
+
+    // Conferma dopo l'invio (il servizio ci riporta qui con ?inviato=...)
+    const parametri = new URLSearchParams(window.location.search);
+    const inviato = parametri.get("inviato");
+
+    if (inviato === "foto" || inviato === "segnalazione") {
+        const conferma = document.getElementById("conferma-" + inviato);
+
+        if (conferma) {
+            conferma.hidden = false;
+            conferma.scrollIntoView({ block: "center" });
+        }
+
+        history.replaceState(null, "", window.location.pathname);
+    }
+})();

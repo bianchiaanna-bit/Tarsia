@@ -213,3 +213,83 @@
     font-weight: 700;
     color: #31475A;
 }
+
+
+/* =========================================================
+   AREA OPERATORE: larghezza e intestazione
+   ========================================================= */
+
+/* Su computer l'area usa tutta la larghezza disponibile */
+#operatore-area {
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Intestazione: titolo a sinistra, pulsanti a destra.
+   I pulsanti non sono piu' posizionati in modo assoluto,
+   cosi' non si sovrappongono mai al testo. */
+#operatore-area .admin-intestazione {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 12px;
+}
+
+#operatore-area .admin-intestazione > div:first-child {
+    flex: 1 1 320px;
+    min-width: 0;
+    padding-right: 0;
+}
+
+#operatore-area .admin-intestazione .bottone-vai-sito,
+#operatore-area .admin-intestazione .bottone-esci {
+    position: static;
+    top: auto;
+    right: auto;
+    transform: none;
+    flex: 0 0 auto;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Cartoline dei nominativi: piu' colonne quando c'e' spazio */
+#operatore-area .operatore-elenco {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+/* Pulsanti Precedente / Successiva piu' discreti */
+.operatore-paginazione {
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.operatore-pagina {
+    padding: 6px 12px;
+    border-width: 1px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.operatore-pagina-numero {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    #operatore-area .admin-intestazione {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    #operatore-area .admin-intestazione > div:first-child {
+        flex: 1 1 100%;
+    }
+
+    #operatore-area .admin-intestazione .bottone-vai-sito,
+    #operatore-area .admin-intestazione .bottone-esci {
+        flex: 1 1 calc(50% - 6px);
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
